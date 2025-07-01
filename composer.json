@@ -1,0 +1,16 @@
+{
+    "name": "zephron/infotech",
+    "autoload": {
+        "psr-4": {
+            "Zephron\\Infotech\\": "src/"
+        }
+    },
+    "authors": [
+        {
+            "name": "Zephron Infotech Pvt Ltd"
+        }
+    ],
+    "require": {
+        "phpmailer/phpmailer": "^6.5"
+    }
+}
