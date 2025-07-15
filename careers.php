@@ -1,3 +1,12 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Career Application - Zephron Infotech</title>
+    <link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
 <?php   
     require("./mailing/mailfunction.php");
 
@@ -17,15 +26,17 @@
     $body = "<ul><li>Name: ".$name."</li><li>Phone: ".$phone."</li><li>Email: ".$email."</li><li>Apply For: ".$applyfor."</li><li>Experience: ".$experience." Yrs.</li><li>Resume(Attached Below):</li></ul>";
 	if(move_uploaded_file($tempfile, $filenameWithDirectory))
 	{
-		$status = mailfunction("", "Zephron Infotech Pvt Ltd", $body, $filenameWithDirectory); //reciever
+		    $status = mailfunction("support@zephrons.com", "Zephron Infotech Pvt Ltd", $body, $filenameWithDirectory); //reciever
         if($status)
-            echo '<center><h1>Thanks! We will contact you soon.</h1></center>';
+            echo '<div class="career-success-message"><h1>Thank you for your application!</h1><p>We have received your job application and will review it within 2-3 business days.</p><p>For any questions about your application, please email us at: <strong>support@zephrons.com</strong></p></div>';
         else
-            echo '<center><h1>Error sending message! Please try again.</h1></center>';
+            echo '<div class="career-success-message"><h1>Thank you for applying!</h1><p>Please send your application directly to: <strong>support@zephrons.com</strong></p><p>Include your resume and mention the position you are applying for.</p></div>';
 	}
 	else 
 	{
-		echo "<center><h1>Error uploading file! Please try again.</h1></center>";
+		echo '<div class="career-success-message"><h1>File Upload Issue</h1><p>Please send your application directly to: <strong>support@zephrons.com</strong></p><p>Attach your resume and mention the position you are applying for.</p></div>';
 	}
 
 ?>
+</body>
+</html>

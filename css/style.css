@@ -1355,3 +1355,224 @@ body{
             width: 100%;
         }
 }
+
+/* Management Team Section */
+.management-team {
+    background: #f8f9fa;
+    padding: 8rem 0;
+}
+
+.management-team .management-item {
+    background: white;
+    padding: 3rem;
+    margin: 2rem 0;
+    border-radius: 1rem;
+    box-shadow: 0 .5rem 1.5rem rgba(0,0,0,.1);
+    transition: transform .3s ease;
+}
+
+.management-team .management-item:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 1rem 2rem rgba(0,0,0,.15);
+}
+
+.management-team .management-img {
+    flex: 0 0 200px;
+    margin-right: 3rem;
+}
+
+.management-team .management-img img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 1rem;
+}
+
+.management-team .management-text {
+    flex: 1;
+}
+
+.management-team .management-text h3 {
+    font-size: 2.5rem;
+    color: #dc143c;
+    margin-bottom: 0.5rem;
+}
+
+.management-team .management-text h4 {
+    font-size: 1.8rem;
+    color: #00bfff;
+    margin-bottom: 1.5rem;
+    font-weight: 500;
+}
+
+.management-team .management-text p {
+    font-size: 1.6rem;
+    color: #666;
+    line-height: 1.8;
+    margin-bottom: 2rem;
+}
+
+.management-team .expertise {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.management-team .skill-tag {
+    background: linear-gradient(135deg, #dc143c, #00bfff);
+    color: white;
+    padding: 0.8rem 1.5rem;
+    border-radius: 2rem;
+    font-size: 1.3rem;
+    font-weight: 500;
+    transition: transform .3s ease;
+}
+
+.management-team .skill-tag:hover {
+    transform: scale(1.05);
+}
+
+/* Team Stats */
+.team-stats {
+    background: white;
+    padding: 4rem 0;
+    border-radius: 1rem;
+    box-shadow: 0 .5rem 1.5rem rgba(0,0,0,.1);
+}
+
+.team-stats .stat-item h3 {
+    font-size: 3.5rem;
+    color: #dc143c;
+    font-weight: 700;
+    margin-bottom: 1rem;
+}
+
+.team-stats .stat-item p {
+    font-size: 1.6rem;
+    color: #666;
+    font-weight: 500;
+}
+
+.management-team .owl-nav,
+.management-team .owl-dots {
+    margin-top: 3rem;
+    text-align: center;
+}
+
+.management-team .owl-dot {
+    height: 1.5rem;
+    width: 1.5rem;
+    margin: 0 0.5rem;
+    background: #dc143c !important;
+    border-radius: 50%;
+    display: inline-block;
+    transition: opacity .3s ease;
+}
+
+.management-team .owl-dot.active {
+    background: #00bfff !important;
+}
+
+@media (max-width: 768px) {
+    .management-team .management-item {
+        flex-direction: column;
+        text-align: center;
+    }
+    
+    .management-team .management-img {
+        margin-right: 0;
+        margin-bottom: 2rem;
+        flex: none;
+        max-width: 200px;
+        margin-left: auto;
+        margin-right: auto;
+    }
+    
+    .management-team .expertise {
+        justify-content: center;
+    }
+    
+    .team-stats .stat-item {
+        margin-bottom: 3rem;
+    }
+}
+
+/* Contact Form Success Messages */
+.contact-success-message {
+    background: linear-gradient(135deg, #4CAF50, #45a049);
+    color: white;
+    padding: 3rem;
+    border-radius: 1rem;
+    margin: 2rem auto;
+    max-width: 600px;
+    box-shadow: 0 .5rem 1.5rem rgba(0,0,0,.2);
+    text-align: center;
+}
+
+.contact-success-message h1 {
+    font-size: 2.5rem;
+    margin-bottom: 1.5rem;
+    color: white;
+}
+
+.contact-success-message p {
+    font-size: 1.6rem;
+    margin-bottom: 1rem;
+    line-height: 1.6;
+}
+
+.contact-success-message strong {
+    background: rgba(255,255,255,0.2);
+    padding: 0.5rem 1rem;
+    border-radius: 0.5rem;
+    font-weight: 600;
+}
+
+/* Career Application Success Messages */
+.career-success-message {
+    background: linear-gradient(135deg, #00bfff, #0099cc);
+    color: white;
+    padding: 3rem;
+    border-radius: 1rem;
+    margin: 2rem auto;
+    max-width: 600px;
+    box-shadow: 0 .5rem 1.5rem rgba(0,0,0,.2);
+    text-align: center;
+}
+
+.career-success-message h1 {
+    font-size: 2.5rem;
+    margin-bottom: 1.5rem;
+    color: white;
+}
+
+.career-success-message p {
+    font-size: 1.6rem;
+    margin-bottom: 1rem;
+    line-height: 1.6;
+}
+
+.career-success-message strong {
+    background: rgba(255,255,255,0.2);
+    padding: 0.5rem 1rem;
+    border-radius: 0.5rem;
+    font-weight: 600;
+}
+
+@media (max-width: 768px) {
+    .contact-success-message,
+    .career-success-message {
+        margin: 2rem 1rem;
+        padding: 2rem;
+    }
+    
+    .contact-success-message h1,
+    .career-success-message h1 {
+        font-size: 2rem;
+    }
+    
+    .contact-success-message p,
+    .career-success-message p {
+        font-size: 1.4rem;
+    }
+}
