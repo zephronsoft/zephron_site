@@ -396,16 +396,17 @@
 </section>
 <div class="contact-in">
     <div class="contact-map">
-        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d30711243.17762776!2d64.4398422293091!3d20.011408266548177!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x30635ff06b92b791%3A0xd78c4fa1854213a6!2sIndia!5e0!3m2!1sen!2sin!4v1644684739958!5m2!1sen!2sin" width="100%" height="auto" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3806.123456789!2d78.380923!3d17.494339!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bcb8c8c8c8c8c8c%3A0x1234567890abcdef!2sZephron%20Infotech%20Pvt%20Ltd%2C%2090%2C%20CBCID%20Colony%20Main%20Rd%2C%20Bagath%20Singh%20Nagar%20Phase%202%2C%20Kukatpally%2C%20Hyderabad%2C%20Telangana%20500085!5e0!3m2!1sen!2sin!4v1644684739958!5m2!1sen!2sin" width="100%" height="auto" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
     </div>
     <div class="contact-form">
-        <form action="./contactme.php" method="POST">
-            <input type="text" name="name" placeholder="Name" class="contact-form-txt" required>
+        <form id="contactForm">
+            <input type="text" id="name" name="name" placeholder="Name" class="contact-form-txt" required>
             <input type="tel" id="phone" name="phone" pattern="[0-9]{10}" required placeholder="Contact number" maxlength="10" class="contact-form-phone">
-            <input type="email" name="email" placeholder="Email" class="contact-form-email" required>
-            <textarea placeholder="Your Message" name="message" class="contact-form-txtarea" required></textarea>
-            <input type="submit" value="Submit" name="submit" class="contact-form-btn">
+            <input type="email" id="email" name="email" placeholder="Email" class="contact-form-email" required>
+            <textarea placeholder="Your Message" id="message" name="message" class="contact-form-txtarea" required></textarea>
+            <input type="submit" value="Submit" class="contact-form-btn">
         </form>
+        <div id="formMessage" class="form-message" style="display: none;"></div>
     </div>
     </div>
 
@@ -538,5 +539,105 @@
   </div>
 
   <a href="#" class="back-to-top"><i class="ion-ios-arrow-up"></i></a>
+
+  <script>
+    // Contact Form Handling
+    document.getElementById('contactForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+        
+        // Get form data
+        const name = document.getElementById('name').value;
+        const phone = document.getElementById('phone').value;
+        const email = document.getElementById('email').value;
+        const message = document.getElementById('message').value;
+        
+        // Validate form
+        if (!name || !phone || !email || !message) {
+            showMessage('Please fill in all required fields.', 'error');
+            return;
+        }
+        
+        // Validate email
+        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        if (!emailRegex.test(email)) {
+            showMessage('Please enter a valid email address.', 'error');
+            return;
+        }
+        
+        // Validate phone number
+        const phoneRegex = /^[0-9]{10}$/;
+        if (!phoneRegex.test(phone)) {
+            showMessage('Please enter a valid 10-digit phone number.', 'error');
+            return;
+        }
+        
+        // Show loading state
+        const submitBtn = document.querySelector('.contact-form-btn');
+        const originalText = submitBtn.value;
+        submitBtn.value = 'Sending...';
+        submitBtn.disabled = true;
+        
+        // Simulate form submission (replace with actual email service)
+        setTimeout(() => {
+            // Create mailto link as fallback
+            const subject = 'Contact Form Submission from ' + name;
+            const body = `Name: ${name}\nPhone: ${phone}\nEmail: ${email}\n\nMessage:\n${message}`;
+            const mailtoLink = `mailto:business@zephrons.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+            
+            // Show success message
+            showMessage('Thank you for contacting us! Please check your email client to send the message, or contact us directly at business@zephrons.com', 'success');
+            
+            // Reset form
+            document.getElementById('contactForm').reset();
+            
+            // Reset button
+            submitBtn.value = originalText;
+            submitBtn.disabled = false;
+            
+            // Open email client
+            window.open(mailtoLink, '_blank');
+            
+        }, 1500);
+    });
+    
+    function showMessage(text, type) {
+        const messageDiv = document.getElementById('formMessage');
+        messageDiv.textContent = text;
+        messageDiv.className = 'form-message ' + type;
+        messageDiv.style.display = 'block';
+        
+        // Auto-hide after 5 seconds
+        setTimeout(() => {
+            messageDiv.style.display = 'none';
+        }, 5000);
+    }
+  </script>
+
+  <style>
+    .form-message {
+        margin-top: 15px;
+        padding: 15px;
+        border-radius: 5px;
+        font-weight: bold;
+        text-align: center;
+    }
+    
+    .form-message.success {
+        background-color: #d4edda;
+        color: #155724;
+        border: 1px solid #c3e6cb;
+    }
+    
+    .form-message.error {
+        background-color: #f8d7da;
+        color: #721c24;
+        border: 1px solid #f5c6cb;
+    }
+    
+    .contact-form-btn:disabled {
+        opacity: 0.6;
+        cursor: not-allowed;
+    }
+  </style>
 </body>
 </html>

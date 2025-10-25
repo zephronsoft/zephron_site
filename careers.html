@@ -50,46 +50,47 @@
     </section>
     <div class="career">
         <div class="career-form">
-            <form action="./careers.php" method="POST" enctype="multipart/form-data">
-                <input type="text" name="name" placeholder="Name" class="career-form-txt" required>
-                <input type="tel" id="phone" name="phone" pattern="[0-9]{10}" required placeholder="Contact number" maxlength="10" class="career-form-phone">
-                <input type="email" name="email" placeholder="Email" class="career-form-email" required>
+            <form id="careerForm">
+                <input type="text" id="careerName" name="name" placeholder="Name" class="career-form-txt" required>
+                <input type="tel" id="careerPhone" name="phone" pattern="[0-9]{10}" required placeholder="Contact number" maxlength="10" class="career-form-phone">
+                <input type="email" id="careerEmail" name="email" placeholder="Email" class="career-form-email" required>
                 <div class="radio-class">
                     <h2 class="name">Apply For Which Post?</h2>
                 <label class="radio">
-                  <input class="radio-one" type="radio" checked="checked" name="status" value="Web Designer">
+                  <input class="radio-one" type="radio" checked="checked" name="position" value="Web Designer">
                   <span class="checkmark"></span>
                   Web Designer
                 </label>
                 <label class="radio">
-                  <input class="radio-two" type="radio" name="status" value="Web Developer">
+                  <input class="radio-two" type="radio" name="position" value="Web Developer">
                   <span class="checkmark"></span>
                   Web Developer
                 </label>
                 <label class="radio">
-                  <input class="radio-three" type="radio" name="status" value="Mobile App Designer">
+                  <input class="radio-three" type="radio" name="position" value="Mobile App Designer">
                   <span class="checkmark"></span>
                   Mobile App Designer
                 </label>
                 <label class="radio">
-                    <input class="radio-four" type="radio" name="status" value="Mobile App Developer">
+                    <input class="radio-four" type="radio" name="position" value="Mobile App Developer">
                     <span class="checkmark"></span>
                     Mobile App Developer
                   </label>
                 <label class="radio">
-                  <input class="radio-five" type="radio"  name="status" value="Digital Marketer">
+                  <input class="radio-five" type="radio"  name="position" value="Digital Marketer">
                   <span class="checkmark"></span>
                   Digital Marketer
                 </label>
                 </div>
-                <input type="number" id="experience" name="experience" required placeholder="Years of Experience" class="career-form-experience">
-                <textarea placeholder="Other Details" name="details" class="career-form-txtarea" required></textarea>
+                <input type="number" id="careerExperience" name="experience" required placeholder="Years of Experience" class="career-form-experience">
+                <textarea placeholder="Other Details" id="careerDetails" name="details" class="career-form-txtarea" required></textarea>
                 <div class="file">
                     <h2 class="name">Upload Your Resume</h2>
-                    <input class="upload" type="file" name="fileToUpload" accept=".doc,.docx,.pdf"><br><br><br>
+                    <input class="upload" type="file" id="resumeFile" name="fileToUpload" accept=".doc,.docx,.pdf"><br><br><br>
                 </div>
-                <input type="submit" value="Submit" name="submit" class="career-form-btn">
+                <input type="submit" value="Submit" class="career-form-btn">
             </form>
+            <div id="careerMessage" class="career-form-message" style="display: none;"></div>
         </div>
     </div>
 
@@ -161,6 +162,156 @@
     </div>
 
     <a href="#" class="back-to-top"><i class="ion-ios-arrow-up"></i></a>
+
+    <script>
+        // Career Form Handling
+        document.getElementById('careerForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Get form data
+            const name = document.getElementById('careerName').value;
+            const phone = document.getElementById('careerPhone').value;
+            const email = document.getElementById('careerEmail').value;
+            const experience = document.getElementById('careerExperience').value;
+            const details = document.getElementById('careerDetails').value;
+            const resumeFile = document.getElementById('resumeFile').files[0];
+            
+            // Get selected position
+            const positionRadios = document.querySelectorAll('input[name="position"]');
+            let selectedPosition = '';
+            positionRadios.forEach(radio => {
+                if (radio.checked) {
+                    selectedPosition = radio.value;
+                }
+            });
+            
+            // Validate form
+            if (!name || !phone || !email || !experience || !details) {
+                showCareerMessage('Please fill in all required fields.', 'error');
+                return;
+            }
+            
+            // Validate email
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!emailRegex.test(email)) {
+                showCareerMessage('Please enter a valid email address.', 'error');
+                return;
+            }
+            
+            // Validate phone number
+            const phoneRegex = /^[0-9]{10}$/;
+            if (!phoneRegex.test(phone)) {
+                showCareerMessage('Please enter a valid 10-digit phone number.', 'error');
+                return;
+            }
+            
+            // Validate experience
+            if (experience < 0 || experience > 50) {
+                showCareerMessage('Please enter a valid years of experience (0-50).', 'error');
+                return;
+            }
+            
+            // Check if resume is uploaded
+            if (!resumeFile) {
+                showCareerMessage('Please upload your resume.', 'error');
+                return;
+            }
+            
+            // Validate file type
+            const allowedTypes = ['application/pdf', 'application/msword', 'application/vnd.openxmlformats-officedocument.wordprocessingml.document'];
+            if (!allowedTypes.includes(resumeFile.type)) {
+                showCareerMessage('Please upload a valid resume file (PDF, DOC, or DOCX).', 'error');
+                return;
+            }
+            
+            // Validate file size (max 5MB)
+            if (resumeFile.size > 5 * 1024 * 1024) {
+                showCareerMessage('Resume file size should be less than 5MB.', 'error');
+                return;
+            }
+            
+            // Show loading state
+            const submitBtn = document.querySelector('.career-form-btn');
+            const originalText = submitBtn.value;
+            submitBtn.value = 'Submitting...';
+            submitBtn.disabled = true;
+            
+            // Simulate form submission
+            setTimeout(() => {
+                // Create mailto link with all details
+                const subject = `Job Application - ${selectedPosition} - ${name}`;
+                const body = `Job Application Details:
+
+Name: ${name}
+Phone: ${phone}
+Email: ${email}
+Position Applied For: ${selectedPosition}
+Years of Experience: ${experience}
+
+Additional Details:
+${details}
+
+Note: Please attach your resume file "${resumeFile.name}" to this email.
+
+Thank you for your interest in joining Zephron Infotech Pvt Ltd!`;
+                
+                const mailtoLink = `mailto:business@zephrons.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+                
+                // Show success message
+                showCareerMessage('Thank you for your application! Please check your email client to send the application with your resume attached, or contact us directly at business@zephrons.com', 'success');
+                
+                // Reset form
+                document.getElementById('careerForm').reset();
+                
+                // Reset button
+                submitBtn.value = originalText;
+                submitBtn.disabled = false;
+                
+                // Open email client
+                window.open(mailtoLink, '_blank');
+                
+            }, 1500);
+        });
+        
+        function showCareerMessage(text, type) {
+            const messageDiv = document.getElementById('careerMessage');
+            messageDiv.textContent = text;
+            messageDiv.className = 'career-form-message ' + type;
+            messageDiv.style.display = 'block';
+            
+            // Auto-hide after 8 seconds (longer for career applications)
+            setTimeout(() => {
+                messageDiv.style.display = 'none';
+            }, 8000);
+        }
+    </script>
+
+    <style>
+        .career-form-message {
+            margin-top: 15px;
+            padding: 15px;
+            border-radius: 5px;
+            font-weight: bold;
+            text-align: center;
+        }
+        
+        .career-form-message.success {
+            background-color: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+        
+        .career-form-message.error {
+            background-color: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+        
+        .career-form-btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+    </style>
 
     <script src="lib/jquery/jquery.min.js"></script>
     <script src="lib/jquery/jquery-migrate.min.js"></script>
